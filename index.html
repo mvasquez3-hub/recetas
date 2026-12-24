@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recetas</title>
+<meta name="description" content="Recetas paso a paso, con dibujos y temporizadores.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#ffc53d" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1f0f08" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Recetas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<link rel="preload" href="fuentes/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="novedad" role="status" hidden></div>
+<main id="vista"><p class="cargando">Abriendo recetas…</p></main>
+<div id="pie"><div id="barra"></div><nav id="mandos" aria-label="Pasos" hidden></nav></div>
+<noscript>Esta app necesita JavaScript.</noscript>
+<script src="js/leer.js"></script>
+<script src="js/tiempos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
