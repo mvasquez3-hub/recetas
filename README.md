@@ -12,7 +12,7 @@ App para cocinar paso a paso, con dibujos y temporizadores. Se instala en el mó
 
 Muchas recetas son un bloque de texto, y con las manos llenas de harina es fácil perderse. Aquí cada pantalla dice **una sola cosa**: qué hacer ahora, con un dibujo y, si hay que esperar, su temporizador.
 
-<img src="presentacion/demo.gif" align="right" width="260" alt="Animación: se marcan los ingredientes, se pasan los pasos y al acabar el temporizador la app avisa y pasa al siguiente">
+<p align="center"><img src="presentacion/demo.gif" width="260" alt="Animación: se marcan los ingredientes, se pasan los pasos y al acabar el temporizador la app avisa y pasa al siguiente"></p>
 
 ## Qué hace
 
@@ -26,15 +26,13 @@ Muchas recetas son un bloque de texto, y con las manos llenas de harina es fáci
 
 Sin cuentas, sin anuncios y sin seguimiento. Las notas se quedan en tu aparato.
 
-<br clear="right">
-
 ## Recetas
 
-| | Receta | Dónde se hace | Tiempo |
-|:-:|---|---|---|
-| <img src="dibujos/napolitanas.svg" width="90" alt=""> | [Napolitanas de chocolate](https://mvasquez3-hub.github.io/recetas/#/napolitanas) | Freidora de aire Ninja Crispi | 1 h 45 min |
-| <img src="dibujos/tarta.svg" width="90" alt=""> | [Tarta de queso y limón](https://mvasquez3-hub.github.io/recetas/#/tarta-de-queso) | Horno | 2 h + 7 h de reposo |
-| <img src="dibujos/crumble.svg" width="90" alt=""> | [Crumble de manzana](https://mvasquez3-hub.github.io/recetas/#/crumble) | Freidora de aire Ninja Crispi | 1 h |
+| Receta | Dónde | Tiempo |
+|:-:|---|---|
+| <img src="dibujos/napolitanas.svg" width="90" alt=""><br>[Napolitanas de chocolate](https://mvasquez3-hub.github.io/recetas/#/napolitanas) | Freidora de aire | 1 h 45 min |
+| <img src="dibujos/tarta.svg" width="90" alt=""><br>[Tarta de queso y limón](https://mvasquez3-hub.github.io/recetas/#/tarta-de-queso) | Horno | 2 h + 7 h de reposo |
+| <img src="dibujos/crumble.svg" width="90" alt=""><br>[Crumble de manzana](https://mvasquez3-hub.github.io/recetas/#/crumble) | Freidora de aire | 1 h |
 
 Cada receta lleva una etiqueta: **Probada** o **Por probar**. Ahora mismo las tres están por probar, y se irán ajustando y añadiendo más.
 
