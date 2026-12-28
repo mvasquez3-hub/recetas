@@ -1,92 +1,65 @@
+<p align="center">
+  <a href="https://mvasquez3-hub.github.io/recetas/"><img src="presentacion/portada.png" alt="Tres pantallas de la app: la lista de recetas, los ingredientes y un paso con su temporizador"></a>
+</p>
+
 # Recetas
 
-Mis recetas paso a paso, con dibujos y temporizadores. Se instala en el móvil o el portátil desde el navegador y funciona sin internet.
+App para cocinar paso a paso, con dibujos y temporizadores. Se instala en el móvil o el portátil y funciona sin internet.
 
-## Corregir una receta
+### [Abrir la app →](https://mvasquez3-hub.github.io/recetas/)
 
-1. Abre `recetas/` y entra en el archivo de la receta, por ejemplo `napolitanas.json`.
-2. Pulsa el lápiz (Edit), cambia el texto entre comillas y pulsa **Commit changes**.
-3. Abre la app con internet. En unos minutos saldrá «Hay una versión nueva»: pulsa **Actualizar**.
+## Por qué existe
 
-Si cambias el orden o el número de pasos, sube `"version"`, para que los temporizadores a medias no se mezclen.
+Muchas recetas son un bloque de texto, y con las manos llenas de harina es fácil perderse. Aquí cada pantalla dice **una sola cosa**: qué hacer ahora, con un dibujo y, si hay que esperar, su temporizador.
 
-## Añadir una receta
+<img src="presentacion/demo.gif" align="right" width="260" alt="Animación: se marcan los ingredientes, se pasan los pasos y al acabar el temporizador la app avisa y pasa al siguiente">
 
-1. En `recetas/`, crea un archivo con nombre en minúsculas, sin tildes y con guiones: `lentejas.json`.
-2. Copia el ejemplo de abajo y cámbialo.
-3. Añade su nombre a `recetas/indice.json`, en una línea nueva: `"lentejas",`.
+## Qué hace
 
-Las líneas que empiezan por `//` son comentarios y se pueden dejar. Si hay un error, la portada dice en qué archivo.
+- **Un paso por pantalla**, con una frase corta y un dibujo animado.
+- **Temporizador dentro del paso.** Al acabar suena, vibra y pasa al siguiente, que espera a que tú lo empieces.
+- **Ingredientes para marcar** y medidas sin báscula: cucharadas, unidades o trozos.
+- **La pantalla no se apaga** mientras cocinas, si el aparato lo permite.
+- **Funciona sin internet** después de abrirla una vez.
+- **Notas propias** para apuntar cómo salió y qué cambiar.
+- **Modo claro y oscuro.**
 
-```jsonc
-{
-  // Igual que el nombre del archivo, sin .json
-  "id": "lentejas",
-  "titulo": "Lentejas",
-  // crispi, horno, sarten, olla o frio (sin cocción)
-  "donde": "olla",
-  // probada o por-probar
-  "estado": "por-probar",
-  "version": 1,
-  // amarillo, limon, manzana, tomate, naranja o crema
-  "color": "tomate",
-  "raciones": "4 raciones",
-  "tiempo": "50 min",
-  "ingredientes": [
-    {
-      "lista": [
-        ["Lentejas", "1 vaso"],
-        ["Zanahorias", "2"]
-      ]
-    }
-  ],
-  // Cada fase es un bloque de pasos, en el orden en que se hacen
-  "fases": [
-    {
-      "titulo": "Prepara",
-      "pasos": [
-        {
-          "titulo": "Corta la verdura",
-          "texto": "En trozos pequeños.",
-          // Lo que se usa en este paso (opcional)
-          "cantidades": ["2 zanahorias"]
-        }
-      ]
-    },
-    {
-      "titulo": "Cocina",
-      "pasos": [
-        {
-          "titulo": "Cuécelas",
-          "texto": "Tapadas y a fuego bajo.",
-          // Cómo poner el aparato (opcional)
-          "modo": "Fuego bajo",
-          // Con minutos aparece el temporizador
-          "minutos": 35,
-          // Botón para darle más tiempo (opcional)
-          "mas": 5,
-          // Avisos antes del final (opcional)
-          "mira": [{ "min": 25, "texto": "Prueba si están blandas." }]
-        }
-      ]
-    }
-  ],
-  "problemas": [
-    ["Quedan duras", "5 minutos más y un poco de agua."]
-  ],
-  "cambios": [
-    { "version": 1, "estado": "por-probar", "texto": "Primera versión." }
-  ]
-}
-```
+Sin cuentas, sin anuncios y sin seguimiento. Las notas se quedan en tu aparato.
 
-Otros campos: `"dibujo": "archivo.svg"` en la receta o en un paso (los archivos están en `dibujos/`), `"comprar": ["texto"]`, `"reloj": true` para esperas largas (dice a qué hora estará, sin sonar) y `"repetir": { "desde": 8, "hasta": 13, "veces": 2 }` para las tandas.
+<br clear="right">
 
-En el Samsung, al mantener pulsado el icono salen accesos directos a las recetas. Se cambian en `shortcuts`, en `manifest.webmanifest`, subiendo después la versión en `sw.js`.
+## Recetas
 
-## Cuidado
+| | Receta | Dónde se hace | Tiempo |
+|:-:|---|---|---|
+| <img src="dibujos/napolitanas.svg" width="90" alt=""> | [Napolitanas de chocolate](https://mvasquez3-hub.github.io/recetas/#/napolitanas) | Freidora de aire Ninja Crispi | 1 h 45 min |
+| <img src="dibujos/tarta.svg" width="90" alt=""> | [Tarta de queso y limón](https://mvasquez3-hub.github.io/recetas/#/tarta-de-queso) | Horno | 2 h + 7 h de reposo |
+| <img src="dibujos/crumble.svg" width="90" alt=""> | [Crumble de manzana](https://mvasquez3-hub.github.io/recetas/#/crumble) | Freidora de aire Ninja Crispi | 1 h |
 
-- Este repositorio y la web son públicos: nada personal aquí. Las notas se guardan solo en cada aparato.
-- Con el móvil bloqueado el aviso puede no sonar. El modo cocina deja la pantalla encendida para evitarlo.
+Cada receta lleva una etiqueta: **Probada** o **Por probar**. Ahora mismo las tres están por probar, y se irán ajustando y añadiendo más.
 
-La letra es [Gabarito](https://github.com/naipefoundry/gabarito), con licencia SIL Open Font (`fuentes/OFL.txt`).
+## Instalarla
+
+Abre [la app](https://mvasquez3-hub.github.io/recetas/) y sigue los pasos de tu aparato:
+
+- **Android (Chrome):** menú de los tres puntos → *Añadir a pantalla de inicio* → *Instalar*.
+- **iPhone (Safari):** botón *Compartir* → *Añadir a pantalla de inicio*.
+- **Portátil (Chrome o Edge):** icono de instalar, en la barra de direcciones.
+
+Con el móvil bloqueado, el aviso puede no sonar. Por eso la app intenta dejar la pantalla encendida.
+
+## Cómo está hecha
+
+HTML, CSS y JavaScript, sin librerías ni compilación. Es una aplicación web instalable (PWA) publicada con GitHub Pages.
+
+| Carpeta | Qué hay |
+|---|---|
+| `recetas/` | Un archivo por receta |
+| `js/` | Pantallas, temporizadores y lectura de recetas |
+| `dibujos/` | Los dibujos, hechos para esta app |
+| `herramientas/` | Lo que genera los dibujos, el logo y estas imágenes |
+| `pruebas/` | Comprobaciones automáticas de la app y las recetas |
+
+¿Quieres corregir o añadir una receta? Está explicado en la [guía](GUIA.md).
+
+La letra es [Gabarito](https://github.com/naipefoundry/gabarito), con licencia [SIL Open Font](fuentes/OFL.txt).

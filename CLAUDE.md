@@ -16,7 +16,7 @@ App web instalable (PWA) en GitHub Pages para cocinar siguiendo recetas paso a p
 - `estado`: "probada" solo si la persona dice que la ha hecho y probado. Lo demás, "por-probar".
 - Al mejorar una receta, sube `version` y añade qué cambió en `cambios`, sin borrar lo anterior.
 - No copies textos ni fotos de libros o webs. Reescribe y dibuja.
-- Los campos están explicados en `README.md`.
+- Los campos están explicados en `GUIA.md`.
 
 ## Freidora: Ninja Crispi FN101EUGY
 
@@ -43,6 +43,7 @@ App web instalable (PWA) en GitHub Pages para cocinar siguiendo recetas paso a p
 - Versión de la app: solo en `sw.js`. Súbela al cambiar la app. Para recetas y dibujos no hace falta.
 - La dirección se comparte con otras webs del mismo usuario: claves de `localStorage` con `recetas:` y cachés con `recetas-`.
 - Logo e iconos: `herramientas/iconos.cjs`. Sartén con un huevo cuya yema es un temporizador.
+- `README.md` es la presentación para el público: al añadir una receta, ponla en su tabla. Sus imágenes salen de `herramientas/capturas.cjs` y `herramientas/demo.py`; repítelas si cambia el diseño.
 - Dibujos: `herramientas/dibujos.mjs` los genera. Un SVG hecho a mano con otro nombre también vale.
 - Antes de subir: `node pruebas/datos.mjs` y `node pruebas/app.cjs` (necesita Playwright).
 - Con el móvil bloqueado una web puede no sonar. No prometas lo contrario ni digas que algo funciona en un móvil si no se ha probado allí.
