@@ -13,5 +13,10 @@
     { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Napolitanas de chocolate", "short_name": "Napolitanas", "url": "./#/napolitanas", "icons": [{ "src": "iconos/atajo-napolitanas.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Tarta de queso y limón", "short_name": "Tarta de queso", "url": "./#/tarta-de-queso", "icons": [{ "src": "iconos/atajo-tarta-de-queso.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Crumble de manzana", "short_name": "Crumble", "url": "./#/crumble", "icons": [{ "src": "iconos/atajo-crumble.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

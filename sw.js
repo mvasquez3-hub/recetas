@@ -1,7 +1,7 @@
 // Versión de la app. Es el ÚNICO sitio donde se cambia.
 // Súbela cuando cambies index.html, estilos.css, js/, iconos o fuentes.
 // Para añadir o corregir recetas y dibujos NO hace falta: se comprueban solos al abrir la app.
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 const CACHE = 'recetas-' + VERSION;
 importScripts('js/leer.js');

@@ -83,6 +83,8 @@ Las líneas que empiezan por `//` son comentarios y se pueden dejar. Si hay un e
 
 Otros campos: `"dibujo": "archivo.svg"` en la receta o en un paso (los archivos están en `dibujos/`), `"comprar": ["texto"]`, `"datos": ["texto"]`, `"reloj": true` para esperas largas (dice a qué hora estará, sin sonar) y `"repetir": { "desde": 8, "hasta": 13, "veces": 2 }` para las tandas.
 
+En el Samsung, al mantener pulsado el icono salen accesos directos a las recetas. Se cambian en `shortcuts`, en `manifest.webmanifest`, subiendo después la versión en `sw.js`.
+
 ## Cuidado
 
 - Este repositorio y la web son públicos: nada personal aquí. Las notas se guardan solo en cada aparato.
