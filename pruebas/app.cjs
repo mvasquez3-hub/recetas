@@ -44,7 +44,7 @@ const pruebas = {
       for (const h of ['#/', '#/ajustes', ...pasos]) {
         await ir(p, h);
         const m = await p.evaluate(() => ({ s: document.documentElement.scrollWidth - innerWidth,
-          b: [...document.querySelectorAll('button,a.boton')].filter(b => b.offsetWidth && (b.offsetHeight < 48 || b.offsetWidth < 48)).map(b => b.textContent),
+          b: [...document.querySelectorAll('button,a.boton,summary,.pasos a,.ingredientes label')].filter(b => b.offsetWidth && (b.offsetHeight < 48 || b.offsetWidth < 48) && b.checkVisibility()).map(b => b.textContent),
           t: document.querySelector('.guia .t') && document.querySelector('.guia .t [data-a=tiempo]').getBoundingClientRect().bottom > innerHeight - document.querySelector('#pie').offsetHeight,
           r: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src) }));
         if (m.s > 0) anchos.push([h, m.s]);
@@ -52,7 +52,7 @@ const pruebas = {
         if (m.t && alto === 740) anchos.push([h, 'el temporizador no cabe sin bajar']);
         if (m.r.length) anchos.push(m.r);
         if (capturas && ['#/', '#/napolitanas', '#/napolitanas/9', '#/napolitanas/1', '#/tarta-de-queso/11', '#/tarta-de-queso/9', '#/crumble/6', '#/crumble', '#/napolitanas/fin', '#/ajustes'].includes(h))
-          await p.screenshot({ path: `${capturas}/${tema}-${ancho}-${h.replace(/\W+/g, '_')}.png`, fullPage: ['#/napolitanas', '#/crumble'].includes(h) });
+          await p.screenshot({ path: `${capturas}/${tema}-${ancho}-${h.replace(/\W+/g, '_')}.png`, fullPage: false });
       }
       ok(!anchos.length, `${pasos.length + 2} pantallas sin desbordar, ${ancho}x${alto} ${tema}`, anchos);
       ok(!chicos.size, 'botones de 48 px o más', [...chicos]);
@@ -91,11 +91,11 @@ const pruebas = {
     ok(await sale() === '6:00' && await p.locator('.t [data-a=tiempo]').textContent() === 'Empezar', 'el siguiente no empieza solo');
     ok(await p.locator('.alarma').count() === 1, 'se ve el aviso');
     await seg(3); await p.locator('h1').tap(); const n = await p.evaluate(() => pitidos); await seg(20); ok(await p.evaluate(() => pitidos) === n, 'tocar la pantalla calla la alarma');
-    // Receta completa: baja solo.
-    await p.click('[data-a=tiempo]'); await ir(p, '#/napolitanas'); await seg(361); await p.waitForTimeout(200);
-    const y = await p.evaluate(() => document.getElementById('paso-10').getBoundingClientRect().top);
-    ok(y >= 0 && y < 200, 'en la receta baja al paso siguiente', y);
-    ok(await p.locator('#paso-9').evaluate(e => e.classList.contains('hecho')), 'marca el paso como hecho');
+    await p.click('[data-a=tiempo]'); await ir(p, '#/napolitanas'); await seg(361); await p.waitForTimeout(100);
+    ok(await p.locator('.alarma').getByText('Ir', { exact: true }).getAttribute('href') === '#/napolitanas/10', 'en la receta, el aviso lleva al paso siguiente');
+    ok((await p.locator('#mandos .lleno').textContent()).includes('Seguir en el paso'), 'se puede seguir donde estaba');
+    await p.click('summary >> nth=0'); ok(await p.locator('.pasos .si').count() === 2, 'marca los pasos hechos', await p.locator('.pasos .si').count());
+    await ir(p, '#/napolitanas/10');
     // Dos tandas a la vez.
     await ir(p, '#/napolitanas/14'); await p.click('[data-a=tiempo]'); await p.click('[data-a=siguiente]');
     await p.click('[data-a=tanda]'); ok(await p.evaluate(() => location.hash) === '#/napolitanas/8' && await sale() === '6:00', 'la segunda tanda vuelve al paso 8 a cero');
@@ -112,6 +112,10 @@ const pruebas = {
     await ir(p, '#/tarta-de-queso/14'); await p.click('.t [data-a=tiempo]'); const t = await sale();
     ok(/^Lista: mañana, \d\d:\d\d$/.test(t) || /^Lista: \d\d:\d\d$/.test(t), 'la espera larga dice la hora', t);
     const m = await p.evaluate(() => pitidos); await seg(6 * 3600 + 5); ok(await sale() === 'Ya está' && await p.evaluate(() => pitidos) === m, 'y acaba sin sonar', await sale());
+    await p.click('[data-a=siguiente]'); await ir(p, '#/tarta-de-queso'); ok(await p.locator('#mandos .lleno').textContent() === 'Empezar a cocinar', 'al terminar, la próxima vez empieza de cero');
+    // Ingredientes marcados y un solo botón destacado.
+    await p.locator('.ingredientes label').nth(1).click(); await p.reload(); await p.waitForSelector('h1'); ok(await p.locator('[data-tengo="1"]').isChecked() && await p.locator('[data-tengo]:checked').count() === 1, 'recuerda los ingredientes marcados');
+    await ir(p, '#/crumble/4'); ok(await p.locator('.lleno:visible').count() === 1 && await p.locator('.lleno:visible').textContent() === 'Empezar', 'un solo botón destacado');
     ok(!errores.length, 'sin errores', errores);
     await ctx.close();
   },
@@ -133,11 +137,11 @@ const pruebas = {
   async 'pantalla fija'(nav, url) {
     const { ctx, p } = await nueva(nav, url);
     await p.evaluate(() => { window.cierres = []; Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => { const l = new EventTarget(); l.release = async () => l.dispatchEvent(new Event('release')); cierres.push(l); return l; } } }); });
-    await p.click('.receta >> nth=0'); await p.click('text=Modo cocina'); await p.waitForTimeout(80);
-    ok(await p.locator('.pantalla').textContent() === 'Pantalla fija ✓', 'el modo cocina fija la pantalla');
+    await p.click('.receta >> nth=0'); await p.click('text=Empezar a cocinar'); await p.waitForTimeout(80);
+    ok(await p.locator('.pantalla').getAttribute('aria-pressed') === 'true', 'el modo cocina fija la pantalla');
     await p.evaluate(async () => { await cierres[0].release(); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(80);
     ok(await p.evaluate(() => cierres.length) === 2, 'la vuelve a pedir al regresar');
-    await p.click('.pantalla'); ok(await p.locator('.pantalla').textContent() === 'Fijar pantalla', 'se puede quitar');
+    await p.click('.pantalla'); ok(await p.locator('.pantalla').getAttribute('aria-pressed') === 'false', 'se puede quitar');
     await p.evaluate(() => { Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: undefined }); }); await p.click('.pantalla'); await p.waitForTimeout(80);
     ok(await p.locator('#aviso-pantalla').isVisible(), 'avisa si el móvil no lo admite');
     await ctx.close();

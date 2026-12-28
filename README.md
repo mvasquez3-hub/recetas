@@ -23,7 +23,6 @@ Las líneas que empiezan por `//` son comentarios y se pueden dejar. Si hay un e
   // Igual que el nombre del archivo, sin .json
   "id": "lentejas",
   "titulo": "Lentejas",
-  "resumen": "Una frase que diga cómo son.",
   // crispi, horno, sarten, olla o frio (sin cocción)
   "donde": "olla",
   // probada o por-probar
@@ -81,7 +80,7 @@ Las líneas que empiezan por `//` son comentarios y se pueden dejar. Si hay un e
 }
 ```
 
-Otros campos: `"dibujo": "archivo.svg"` en la receta o en un paso (los archivos están en `dibujos/`), `"comprar": ["texto"]`, `"datos": ["texto"]`, `"reloj": true` para esperas largas (dice a qué hora estará, sin sonar) y `"repetir": { "desde": 8, "hasta": 13, "veces": 2 }` para las tandas.
+Otros campos: `"dibujo": "archivo.svg"` en la receta o en un paso (los archivos están en `dibujos/`), `"comprar": ["texto"]`, `"reloj": true` para esperas largas (dice a qué hora estará, sin sonar) y `"repetir": { "desde": 8, "hasta": 13, "veces": 2 }` para las tandas.
 
 En el Samsung, al mantener pulsado el icono salen accesos directos a las recetas. Se cambian en `shortcuts`, en `manifest.webmanifest`, subiendo después la versión en `sw.js`.
 

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="mover" viewBox="44 44 424 424"><style>@keyframes a{to{transform:rotate(360deg)}}#mover:target .aguja{animation:a 6s linear infinite}@media(prefers-reduced-motion:reduce){#mover:target .aguja{animation:none}}</style><g transform="translate(238 238)">
+<g transform="rotate(45)"><rect x="150" y="-31" width="260" height="62" rx="31" fill="#4a2212"/><rect x="196" y="-9" width="190" height="18" rx="9" fill="#7a4326"/></g>
+<circle r="186" fill="#4a2212"/><circle r="156" fill="#6b3820"/><path d="M-128-44A136 136 0 0 1-30-132" fill="none" stroke="#8a5233" stroke-width="13" stroke-linecap="round"/>
+<path d="M-8-118C38-134 74-104 92-72C112-38 136-22 124 22C114 58 88 64 66 92C42 122 2 130-32 112C-62 96-92 98-112 62C-130 28-104 4-100-30C-96-70-56-102-8-118Z" fill="#fff"/>
+<circle r="76" fill="#ffcf4d"/><path d="M0-62A62 62 0 1 1-62 0L0 0Z" fill="#ff8f1c" transform="scale(1.226)"/><g class="aguja"><path d="M0 0V-52" stroke="#4a2212" stroke-width="15" stroke-linecap="round"/></g><circle r="13" fill="#4a2212"/></g></svg>

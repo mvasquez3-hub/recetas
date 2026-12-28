@@ -71,13 +71,20 @@ const tiempos = {
 
   de(id) { return this.todo[id] ??= { version: this.recetas.get(id).version, tanda: 1, pasos: {} }; },
   tanda(id) { return this.todo[id]?.tanda || 1; },
-  empezada(id) { return Object.keys(this.todo[id]?.pasos || {}).length > 0; },
+  empezada(id) { const t = this.todo[id]; return !!t && !t.terminada && Object.keys(t.pasos).length > 0; },
+  // Al terminar se limpia todo menos lo que siga corriendo, para empezar de cero la próxima vez.
+  terminar(id) {
+    const t = this.de(id);
+    for (const n of Object.keys(t.pasos)) if (!t.pasos[n].fin) delete t.pasos[n];
+    t.tanda = 1; t.terminada = true;
+    this.guardar();
+  },
   paso(id, n) { return this.recetas.get(id)?.pasos[n - 1]; },
   estado(id, n) {
     const total = (this.paso(id, n)?.minutos || 0) * 60000;
     return { hecho: false, fin: 0, queda: total, total, acabo: 0, mirado: 0, ...this.todo[id]?.pasos[n] };
   },
-  poner(id, n, cambios) { this.de(id).pasos[n] = { ...this.estado(id, n), ...cambios }; this.guardar(); },
+  poner(id, n, cambios) { this.de(id).terminada = false; this.de(id).pasos[n] = { ...this.estado(id, n), ...cambios }; this.guardar(); },
   queda(e) { return e.fin ? Math.max(0, e.fin - Date.now()) : e.queda; },
 
   // Todos los que corren ahora mismo. Los de "reloj" (esperas largas) no llevan cuenta atrás.
@@ -133,7 +140,7 @@ const tiempos = {
       const p = this.paso(id, n), falta = e.fin - Date.now();
       if (falta <= 0) {
         // La espera de una tanda anterior avisa, pero deja el paso libre para la tanda nueva.
-        if ((e.tanda || 1) < this.tanda(id)) this.aCero(id, n);
+        if (this.todo[id].terminada || (e.tanda || 1) < this.tanda(id)) this.aCero(id, n);
         else this.poner(id, n, { hecho: true, fin: 0, queda: 0, acabo: e.fin });
         this.alFin({ id, n, reloj, tarde: -falta > 5000 });
         continue;

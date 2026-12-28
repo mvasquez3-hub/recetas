@@ -1,15 +1,13 @@
 {
   "id": "tarta-de-queso",
   "titulo": "Tarta de queso y limón",
-  "resumen": "Con base de galleta y canela. Se hace un día y se come al siguiente.",
   "donde": "horno",
   "estado": "por-probar",
   "version": 1,
   "color": "limon",
   "dibujo": "tarta.svg",
   "raciones": "Molde de 18 cm",
-  "tiempo": "2 h y 7 h de reposo",
-  "datos": ["Molde metálico", "170 °C y luego 160 °C", "Fuego medio y luego medio-bajo"],
+  "tiempo": "2 h + 7 h de reposo",
   "ingredientes": [
     {
       "titulo": "Base",
@@ -33,7 +31,9 @@
     },
     {
       "titulo": "Para el molde",
-      "lista": [["Mantequilla y harina", "un poco"]]
+      "lista": [
+        ["Mantequilla y harina", "un poco"]
+      ]
     }
   ],
   "fases": [
@@ -42,25 +42,24 @@
       "pasos": [
         {
           "titulo": "Saca de la nevera",
-          "texto": "Que no estén fríos cuando los mezcles.",
+          "texto": "Que no estén fríos al mezclarlos.",
           "cantidades": ["Queso", "Nata", "2 huevos"],
           "dibujo": "tarta-sacar.svg"
         },
         {
           "titulo": "Prepara el molde",
-          "texto": "Úntalo con mantequilla y espolvorea harina. Quita la que sobre. O pon papel de horno en el fondo.",
-          "cantidades": ["Un poco de mantequilla", "Un poco de harina"],
+          "texto": "Úntalo con mantequilla y échale harina. Quita la que sobre.",
           "dibujo": "tarta-molde.svg"
         },
         {
           "titulo": "Enciende el horno",
-          "texto": "**170 °C**, calor arriba y abajo. Sin termómetro: **fuego medio**.",
+          "texto": "**170 °C**, arriba y abajo. Sin termómetro: **fuego medio**.",
           "dibujo": "horno-encender.svg"
         },
         {
           "titulo": "Haz la base",
-          "texto": "Tritura las galletas y mézclalas con la mantequilla y la canela. Aplasta solo en el fondo, no por los lados.",
-          "cantidades": ["10 galletas", "5 cucharadas de mantequilla derretida", "Media cucharita de canela"],
+          "texto": "Tritura, mezcla y aplasta solo en el fondo.",
+          "cantidades": ["10 galletas", "5 cucharadas de mantequilla", "Media cucharita de canela"],
           "dibujo": "tarta-base.svg"
         }
       ]
@@ -70,14 +69,14 @@
       "pasos": [
         {
           "titulo": "Hornea la base",
-          "texto": "Al acabar, baja el horno a **160 °C**, o **fuego medio-bajo**.",
+          "texto": "Al acabar, baja a **160 °C** o **fuego medio-bajo**.",
           "modo": "170 °C · fuego medio",
           "minutos": 10,
           "dibujo": "tarta-hornear-base.svg"
         },
         {
           "titulo": "Deja templar la base",
-          "texto": "Es normal que salga blanda. Quita con papel de cocina la mantequilla que sobre.",
+          "texto": "Sale blanda, es normal. Quita la grasa con papel de cocina.",
           "minutos": 10,
           "dibujo": "tarta-templar.svg"
         }
@@ -88,7 +87,7 @@
       "pasos": [
         {
           "titulo": "Mientras: bate queso y azúcar",
-          "texto": "Con la batidora eléctrica, a velocidad 1, durante 1 minuto.",
+          "texto": "Batidora a velocidad 1, durante 1 minuto.",
           "cantidades": ["1 tarrina de queso", "5 cucharadas rasas de azúcar"],
           "dibujo": "tarta-batir.svg"
         },
@@ -106,7 +105,7 @@
         },
         {
           "titulo": "Échalo sobre la base",
-          "texto": "Despacio. Da 3 o 4 golpecitos al molde para sacar el aire.",
+          "texto": "Despacio. Da 3 o 4 golpecitos al molde.",
           "dibujo": "tarta-echar.svg"
         }
       ]
@@ -116,7 +115,7 @@
       "pasos": [
         {
           "titulo": "Hornea a media altura",
-          "texto": "Lista con los bordes firmes y el centro temblando como un flan, sin líquido.",
+          "texto": "Lista con los bordes firmes y el centro temblando como un flan.",
           "modo": "160 °C · fuego medio-bajo",
           "minutos": 35,
           "mas": 5,
@@ -139,7 +138,7 @@
         },
         {
           "titulo": "Sácala del horno",
-          "texto": "Déjala fuera, a temperatura ambiente, durante 1 hora.",
+          "texto": "Que se enfríe del todo.",
           "minutos": 60,
           "reloj": true,
           "dibujo": "tarta-fuera.svg"
@@ -157,10 +156,10 @@
   "problemas": [
     ["El horno no marca la temperatura", "Mírala desde los 15 minutos. Puede tardar 45 o 50."],
     ["Se dora mucho", "Tápala con papel de aluminio."],
-    ["No sube, o baja al enfriarse", "Es normal: sube muy poco y baja al enfriarse."],
-    ["El molde no se desmonta", "Sírvela desde el molde."]
+    ["Sube poco y luego baja", "Es normal."],
+    ["No sale del molde", "Sírvela desde el molde. Ayuda poner papel de horno en el fondo."]
   ],
   "cambios": [
-    { "version": 1, "estado": "por-probar", "texto": "Hecha una vez. Falta probarla y apuntar cómo quedó." }
+    { "version": 1, "estado": "por-probar", "texto": "Hecha una vez. Falta probarla." }
   ]
 }

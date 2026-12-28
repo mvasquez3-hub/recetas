@@ -7,8 +7,10 @@ App web instalable (PWA) en GitHub Pages para cocinar siguiendo recetas paso a p
 ## Reglas de una receta
 
 - Orden cronológico: ingredientes (y qué comprar), preparar, cocinar, esperar, problemas y pruebas.
+- La página de la receta solo enseña lo justo: dibujo, 3 datos, ingredientes para marcar y, fijo abajo, "Empezar a cocinar". Lo demás va plegado.
+- En cada pantalla, un solo botón destacado.
 - El temporizador va dentro del paso que lo necesita. Al acabar suena, marca el paso y pasa al siguiente, que **no** empieza solo.
-- Una instrucción por paso, corta (170 letras como mucho). Con dibujo si ayuda.
+- Una instrucción por paso, **muy corta**: 90 letras como mucho, y mejor 50. Si hay mucho texto, no la siguen. Con dibujo.
 - Nunca solo gramos: no hay báscula. Cucharadas, cucharitas, unidades o fracciones del envase; los gramos, entre paréntesis.
 - El horno no marca la temperatura: además de los grados, "fuego medio-bajo" y cómo se ve cuando está listo.
 - `estado`: "probada" solo si la persona dice que la ha hecho y probado. Lo demás, "por-probar".
@@ -40,6 +42,7 @@ App web instalable (PWA) en GitHub Pages para cocinar siguiendo recetas paso a p
 - `js/tiempos.js`: temporizadores con hora de fin. `js/app.js`: pantallas. `js/leer.js`: lee las recetas. `sw.js`: uso sin internet.
 - Versión de la app: solo en `sw.js`. Súbela al cambiar la app. Para recetas y dibujos no hace falta.
 - La dirección se comparte con otras webs del mismo usuario: claves de `localStorage` con `recetas:` y cachés con `recetas-`.
+- Logo e iconos: `herramientas/iconos.cjs`. Sartén con un huevo cuya yema es un temporizador.
 - Dibujos: `herramientas/dibujos.mjs` los genera. Un SVG hecho a mano con otro nombre también vale.
 - Antes de subir: `node pruebas/datos.mjs` y `node pruebas/app.cjs` (necesita Playwright).
 - Con el móvil bloqueado una web puede no sonar. No prometas lo contrario ni digas que algo funciona en un móvil si no se ha probado allí.

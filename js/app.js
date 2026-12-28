@@ -7,6 +7,15 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const txt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const DONDE = { crispi: ['En tu Crispi', 'Crispi'], horno: ['En el horno', 'Horno'], sarten: ['En la sartén', 'Sartén'], olla: ['En la olla', 'Olla'], frio: ['Sin cocción', 'Sin cocción'] };
 const ESTADO = { probada: 'Probada', 'por-probar': 'Por probar' };
+const dibujo = d => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONO = {
+  sol: dibujo('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
+  atras: dibujo('<path d="M15 4.5L7.5 12l7.5 7.5"/>'),
+  ajustes: dibujo('<path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.8"/><circle cx="9" cy="17" r="2.8"/>'),
+  reloj: dibujo('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>'),
+  gente: dibujo('<path d="M4 11h16a8 8 0 0 1-16 0ZM8 21h8M9 7q-1-2 0-4M14 7q-1-2 0-4"/>'),
+  sitio: dibujo('<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M4 9h16M8 6.2h.01M12 6.2h.01"/>')
+};
 const recetas = new Map(), errores = [];
 const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let ruta = {}, filtro = 'todas', alarmas = [], ajustes = guardado.leer('ajustes', {});
@@ -40,7 +49,7 @@ const pantalla = {
     document.querySelectorAll('.pantalla').forEach(b => {
       const si = this.fija && !!this.cierre;
       b.setAttribute('aria-pressed', si);
-      b.textContent = si ? 'Pantalla fija ✓' : 'Fijar pantalla';
+      b.title = si ? 'La pantalla no se apaga' : 'Dejar la pantalla encendida';
     });
     const a = $('#aviso-pantalla');
     // En los pasos sin temporizador no hace falta avisar, salvo que lo hayas pedido tú.
@@ -48,11 +57,12 @@ const pantalla = {
     if (a) a.hidden = !(this.fija && this.fallo && importa);
   }
 };
-const botonPantalla = '<button class="boton pantalla" data-a="pantalla" aria-pressed="false">Fijar pantalla</button>';
-const avisoPantalla = '<p id="aviso-pantalla" class="mensaje" hidden>Este aparato no deja fijar la pantalla. Alarga el bloqueo automático en sus ajustes: con la pantalla apagada, el aviso puede no sonar.</p>';
+const botonPantalla = `<button class="boton redondo pantalla" data-a="pantalla" aria-pressed="false" aria-label="Pantalla siempre encendida">${ICONO.sol}</button>`;
+const avisoPantalla = '<p id="aviso-pantalla" class="mensaje" hidden>Este aparato no deja la pantalla siempre encendida. Si se apaga, puede no sonar.</p>';
 
 /* ---------- Piezas ---------- */
-const imagen = (d, mueve) => d ? `<img src="dibujos/${esc(d)}${mueve && !matchMedia('(prefers-reduced-motion:reduce)').matches ? '#mover' : ''}" alt="">` : '';
+const quieto = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const imagen = (d, mueve) => d ? `<img src="dibujos/${esc(d)}${mueve && !quieto() ? '#mover' : ''}" alt="">` : '';
 const cantidades = p => p.cantidades?.length ? `<ul class="cantidades" aria-label="Lo que necesitas">${p.cantidades.map(c => `<li>${txt(c)}</li>`).join('')}</ul>` : '';
 const caja = (id, n, p) => !p.minutos ? '' : `<div class="t" data-r="${esc(id)}" data-n="${n}"><div class="nivel"></div>
   ${p.modo ? `<div class="modo">${esc(p.modo)}</div>` : ''}<output></output>
@@ -69,52 +79,53 @@ function verPortada() {
   const usados = Object.keys(DONDE).filter(d => [...recetas.values()].some(r => r.donde === d));
   if (!usados.includes(filtro)) filtro = 'todas';
   const chip = (v, t) => `<button class="boton" data-a="filtro" data-v="${v}" aria-pressed="${filtro === v}">${t}</button>`;
-  return `<header class="banda color cabeza"><div class="dentro"><h1 tabindex="-1">Recetas</h1><div id="marcha"></div></div></header>
+  return `<header class="banda color cabeza"><div class="dentro"><div class="marca"><img src="iconos/logo.svg${quieto() ? '' : '#mover'}" alt=""><h1 tabindex="-1">Recetas</h1><a class="boton redondo" href="#/ajustes" aria-label="Ajustes y notas">${ICONO.ajustes}</a></div><div id="marcha"></div></div></header>
   <section class="banda"><div class="dentro">
   ${usados.length > 1 ? `<div class="filtros" role="group" aria-label="Dónde se hace">${chip('todas', 'Todas')}${usados.map(d => chip(d, DONDE[d][1])).join('')}</div>` : ''}
   <div class="lista">${[...recetas.values()].filter(r => filtro === 'todas' || r.donde === filtro).map(r =>
     `<a class="receta" href="#/${esc(r.id)}" data-color="${esc(r.color)}"><div><h2>${esc(r.titulo)}</h2><p>${esc(DONDE[r.donde]?.[0] || r.donde)}</p><p>${esc(r.tiempo)}</p><span class="etiqueta ${esc(r.estado)}">${esc(ESTADO[r.estado] || r.estado)}</span></div>${imagen(r.dibujo)}</a>`).join('')}
-  ${errores.map(e => `<div class="error"><b>No se puede abrir «${esc(e.id)}»</b><p>${esc(e.que)}</p></div>`).join('')}</div>
-  <p class="separado"><a class="boton separado" href="#/ajustes">Ajustes y notas</a></p></div></section>`;
+  ${errores.map(e => `<div class="error"><b>No se puede abrir «${esc(e.id)}»</b><p>${esc(e.que)}</p></div>`).join('')}</div></div></section>`;
 }
 
-/* ---------- Receta completa ---------- */
+/* ---------- Receta: qué es, qué necesitas y empezar ---------- */
+const tengo = id => { const t = guardado.leer('tengo:' + id, []); return Array.isArray(t) ? t : []; };
+const plegado = (titulo, dentro) => `<details><summary>${titulo}</summary><div class="plegado">${dentro}</div></details>`;
 function verReceta(r) {
-  const fila = p => `<li class="paso" id="paso-${p.n}" data-paso="${p.n}"><div class="paso-cabeza"><button class="numero" data-a="hecho" aria-label="Paso ${p.n}: marcar como hecho">${p.n}</button><h3>${esc(p.titulo)}</h3></div>
-    <div class="paso-cuerpo"><div><p>${txt(p.texto)}</p></div>${imagen(p.dibujo)}</div>${cantidades(p)}${caja(r.id, p.n, p)}${botonTanda(r.id, p)}</li>`;
-  const sigue = tiempos.empezada(r.id);
-  return `<div class="arriba"><a class="boton volver" href="#/">‹ Recetas</a>${botonPantalla}</div>
-  <header class="banda color portada-receta"><div class="dentro"><div><h1 tabindex="-1">${esc(r.titulo)}</h1><p>${txt(r.resumen)}</p>
-  <ul class="datos">${[DONDE[r.donde]?.[0] || r.donde, r.raciones, r.tiempo, ...(r.datos || [])].filter(Boolean).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
-  <span class="etiqueta ${esc(r.estado)}">${esc(ESTADO[r.estado] || r.estado)}</span>
-  <a class="boton lleno ancho" href="#/${esc(r.id)}/${sigue ? tiempos.siguiente(r.id, 0) || r.pasos.length : 1}">${sigue ? 'Seguir cocinando' : 'Modo cocina'}</a>${avisoPantalla}</div>${imagen(r.dibujo)}</div></header>
-  <section class="banda"><div class="dentro"><h2>Ingredientes</h2>${r.ingredientes.map(g => `${g.titulo ? `<h3>${esc(g.titulo)}</h3>` : ''}<ul class="ingredientes">${g.lista.map(([a, b]) => `<li>${esc(a)} <b>${esc(b)}</b></li>`).join('')}</ul>`).join('')}
-  ${r.comprar?.length ? `<div class="comprar"><h3>Qué comprar</h3>${r.comprar.map(c => `<p>${txt(c)}</p>`).join('')}</div>` : ''}</div></section>
-  ${r.fases.map(f => `<section class="banda"><div class="dentro"><h2>${esc(f.titulo)}</h2><ol>${f.pasos.map(fila).join('')}</ol></div></section>`).join('')}
-  ${sigue ? '<section class="banda"><div class="dentro"><button class="boton" data-a="de-cero">Empezar de cero</button></div></section>' : ''}
-  ${r.problemas?.length ? `<section class="banda"><div class="dentro pares"><h2>Si algo va mal</h2>${r.problemas.map(([a, b]) => `<div><h3>${esc(a)}</h3><p>${txt(b)}</p></div>`).join('')}</div></section>` : ''}
-  ${r.cambios?.length ? `<section class="banda"><div class="dentro pares"><h2>Pruebas</h2>${r.cambios.map(c => `<div><span class="etiqueta ${esc(c.estado)}">Versión ${esc(c.version)} · ${esc(ESTADO[c.estado] || c.estado)}</span><p>${txt(c.texto)}</p></div>`).join('')}</div></section>` : ''}
-  <section class="banda"><div class="dentro"><h2>Mis notas</h2>${formNota(r)}<ul class="apuntes" id="apuntes">${listaNotas(r.id)}</ul></div></section>`;
+  const mios = tengo(r.id);
+  let i = 0;
+  const dato = (icono, t) => t ? `<li>${ICONO[icono]}<span>${esc(t)}</span></li>` : '';
+  return `<div class="arriba"><a class="boton volver" href="#/">${ICONO.atras}Recetas</a><span class="etiqueta ${esc(r.estado)}">${esc(ESTADO[r.estado] || r.estado)}</span></div>
+  <header class="color plato"><div class="dentro">${imagen(r.dibujo)}<h1 tabindex="-1">${esc(r.titulo)}</h1>
+  <ul class="datos">${dato('sitio', DONDE[r.donde]?.[1] || r.donde)}${dato('reloj', r.tiempo)}${dato('gente', r.raciones)}</ul></div></header>
+  <section class="banda"><div class="dentro"><h2>Ingredientes</h2>
+  ${r.ingredientes.map(g => `${g.titulo ? `<h3>${esc(g.titulo)}</h3>` : ''}<ul class="ingredientes">${g.lista.map(([a, b]) => `<li><label><input type="checkbox" data-tengo="${i}" ${mios.includes(i++) ? 'checked' : ''}><span>${esc(a)}</span><b>${esc(b)}</b></label></li>`).join('')}</ul>`).join('')}
+  ${(r.comprar || []).map(c => `<p class="consejo">${txt(c)}</p>`).join('')}</div></section>
+  <section class="banda"><div class="dentro">
+  ${plegado(`Ver los ${r.pasos.length} pasos`, r.fases.map(f => `<h3>${esc(f.titulo)}</h3><ol class="pasos">${f.pasos.map(p => { const si = tiempos.estado(r.id, p.n).hecho; return `<li><a href="#/${esc(r.id)}/${p.n}"><span class="numero ${si ? 'si' : ''}">${si ? '✓' : p.n}</span><span>${esc(p.titulo)}</span>${p.minutos ? `<b>${p.minutos >= 60 ? duracion(p.minutos) : p.minutos + ' min'}</b>` : ''}</a></li>`; }).join('')}</ol>`).join(''))}
+  ${r.problemas?.length ? plegado('Si algo va mal', r.problemas.map(([a, b]) => `<h3>${esc(a)}</h3><p>${txt(b)}</p>`).join('')) : ''}
+  ${plegado('Pruebas y notas', `${(r.cambios || []).map(c => `<h3>Versión ${esc(c.version)} · ${esc(ESTADO[c.estado] || c.estado)}</h3><p>${txt(c.texto)}</p>`).join('')}<div class="separado">${formNota(r)}</div><ul class="apuntes" id="apuntes">${listaNotas(r.id)}</ul>`)}
+  </div></section>`;
 }
+const porDonde = id => tiempos.siguiente(id, 0) || recetas.get(id).pasos.length;
 
 /* ---------- Modo cocina ---------- */
 function verPaso(r, n) {
   const p = r.pasos[n - 1], t = tiempos.tanda(r.id);
-  return `<div class="guia"><div class="arriba"><a class="boton volver" href="#/${esc(r.id)}">‹ Paso ${n} de ${r.pasos.length}</a>${botonPantalla}</div>
+  return `<div class="guia"><div class="arriba"><a class="boton volver" href="#/${esc(r.id)}">${ICONO.atras}Paso ${n} de ${r.pasos.length}</a>${botonPantalla}</div>
   <div class="avance" aria-hidden="true">${r.pasos.map(q => `<i data-avance="${q.n}"></i>`).join('')}</div>
   <div class="escena">${imagen(p.dibujo, true)}</div>
   <div class="guia-texto">${t > 1 ? `<p class="tanda">Tanda ${t}</p>` : ''}<h1 tabindex="-1">${esc(p.titulo)}</h1><p>${txt(p.texto)}</p>${cantidades(p)}${caja(r.id, n, p)}${botonTanda(r.id, p)}${avisoPantalla}</div></div>`;
 }
 function verFinal(r) {
-  return `<div class="guia"><div class="arriba"><a class="boton volver" href="#/${esc(r.id)}">‹ La receta</a></div><div class="escena">${imagen(r.dibujo)}</div>
+  return `<div class="guia"><div class="arriba"><a class="boton volver" href="#/${esc(r.id)}">${ICONO.atras}La receta</a></div><div class="escena">${imagen(r.dibujo)}</div>
   <div class="guia-texto"><h1 tabindex="-1">¿Cómo salió?</h1>${formNota(r, true)}<ul class="apuntes" id="apuntes">${listaNotas(r.id)}</ul></div></div>`;
 }
 
 /* ---------- Notas ---------- */
 const notas = () => { const n = guardado.leer('notas', {}); return n && typeof n === 'object' && !Array.isArray(n) ? n : {}; };
 const formNota = (r, opciones) => `<form data-nota="${esc(r.id)}">${opciones ? `<div class="opciones" role="group" aria-label="Resultado">${['Muy bien', 'Regular', 'Mal'].map(o => `<button type="button" class="boton" data-a="opcion" aria-pressed="false">${o}</button>`).join('')}</div>` : ''}
-  <label class="separado" for="nota">Qué cambiarías la próxima vez</label><textarea id="nota" maxlength="2000">${esc(guardado.leer('borrador:' + r.id, ''))}</textarea>
-  <div class="botones"><button class="boton lleno">Guardar nota</button><button type="button" class="boton" data-a="copiar">Copiar para mejorarla</button></div><p class="mensaje" id="nota-aviso" role="status"></p></form>`;
+  <label class="separado" for="nota">¿Qué cambiarías?</label><textarea id="nota" maxlength="2000">${esc(guardado.leer('borrador:' + r.id, ''))}</textarea>
+  <div class="botones"><button class="boton lleno">Guardar nota</button><button type="button" class="boton" data-a="copiar">Copiar todo</button></div><p class="mensaje" id="nota-aviso" role="status"></p></form>`;
 const listaNotas = id => (notas()[id] || []).map(n => `<li><b>${esc(new Date(n.fecha).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }))}</b><button class="boton" data-a="borrar-nota" data-id="${esc(n.id)}">Borrar</button><p>${esc(n.texto)}</p></li>`).join('');
 const repasarNotas = id => { const l = $('#apuntes'); if (l) l.innerHTML = listaNotas(id); };
 function textoReceta(r) {
@@ -166,13 +177,13 @@ async function importar(archivo) {
 let instalar = null;
 function verAjustes() {
   const suelta = matchMedia('(display-mode:standalone)').matches || navigator.standalone;
-  return `<div class="arriba"><a class="boton volver" href="#/">‹ Recetas</a></div><header class="banda color portada-receta"><div class="dentro"><h1 tabindex="-1">Ajustes y notas</h1></div></header>
-  <div class="ajustes"><section class="banda"><div class="dentro"><h2>El aviso</h2><p>Suena si la app está abierta y la pantalla encendida. Con el móvil bloqueado puede no sonar: por eso el modo cocina la deja fija.</p><button class="boton lleno separado" data-a="probar">Probar el sonido</button></div></section>
+  return `<div class="arriba"><a class="boton volver" href="#/">${ICONO.atras}Recetas</a></div><header class="banda color"><div class="dentro"><h1 tabindex="-1">Ajustes y notas</h1></div></header>
+  <div class="ajustes"><section class="banda"><div class="dentro"><h2>El aviso</h2><p>Con el móvil bloqueado puede no sonar. Al cocinar, la app deja la pantalla encendida.</p><button class="boton lleno separado" data-a="probar">Probar el sonido</button></div></section>
   ${esIphone ? `<section class="banda"><div class="dentro"><h2>Alarma en el Reloj del iPhone</h2><p>El temporizador del Reloj suena aunque el iPhone esté bloqueado. Prepáralo una vez:</p>
   <ol><li>Abre la app Atajos y crea uno nuevo.</li><li>Añade la acción «Obtener números de la entrada», con «Entrada del atajo».</li><li>Debajo, añade «Iniciar temporizador». En la duración elige «Números» y deja minutos.</li><li>Llámalo exactamente <b>Recetas reloj</b>.</li></ol>
   <button class="boton separado" data-a="ajuste-reloj" aria-pressed="${!!ajustes.reloj}">${ajustes.reloj ? 'Quitar el botón «Al Reloj»' : 'Ya está: mostrar el botón «Al Reloj»'}</button></div></section>` : ''}
   ${suelta ? '' : `<section class="banda"><div class="dentro"><h2>Instalar la app</h2>${instalar ? '<button class="boton lleno" data-a="instalar">Instalar en este aparato</button>' : esIphone ? '<p>En Safari, pulsa Compartir y luego «Añadir a pantalla de inicio».</p>' : '<p>En Chrome o Edge, abre el menú y elige «Instalar» o «Añadir a pantalla de inicio».</p>'}</div></section>`}
-  <section class="banda"><div class="dentro"><h2>Copia de mis notas</h2><p>Las notas se guardan solo en este aparato. Expórtalas para llevarlas a otro.</p><div class="botones separado"><button class="boton" data-a="exportar">Exportar notas</button><button class="boton" data-a="importar">Importar notas</button></div><input type="file" id="archivo" accept=".json,application/json" hidden><p class="mensaje" id="ajustes-aviso" role="status"></p></div></section>
+  <section class="banda"><div class="dentro"><h2>Copia de mis notas</h2><p>Se guardan solo en este aparato. Expórtalas para llevarlas a otro.</p><div class="botones separado"><button class="boton" data-a="exportar">Exportar notas</button><button class="boton" data-a="importar">Importar notas</button></div><input type="file" id="archivo" accept=".json,application/json" hidden><p class="mensaje" id="ajustes-aviso" role="status"></p></div></section>
   <section class="banda"><div class="dentro nota"><p id="version"></p></div></section></div>`;
 }
 
@@ -197,6 +208,7 @@ function dibujar() {
     }
     poner(o, texto); poner(b, boton); poner(c.querySelector('.mensaje'), msj);
     o.classList.toggle('texto', e.hecho || !!p.reloj);
+    b.classList.toggle('lleno', !e.fin && !e.hecho);
     b.hidden = !!p.reloj && !!e.fin;
     cero.hidden = e.hecho || (p.reloj ? !e.fin : !!e.fin || !tocado);
     if (mas) mas.hidden = !e.hecho && !e.fin;
@@ -204,13 +216,10 @@ function dibujar() {
     c.classList.toggle('hecho', e.hecho);
     c.style.setProperty('--lleno', p.reloj ? 1 : Math.min(1, q / e.total || 0));
   });
-  document.querySelectorAll('[data-paso]').forEach(f => {
-    const si = tiempos.estado(ruta.id, +f.dataset.paso).hecho;
-    if (f.classList.contains('hecho') === si && f.dataset.visto) return;
-    f.dataset.visto = 1; f.classList.toggle('hecho', si);
-    const b = f.querySelector('.numero'); b.textContent = si ? '✓' : f.dataset.paso; b.setAttribute('aria-pressed', si);
-  });
   document.querySelectorAll('[data-avance]').forEach(i => { i.className = +i.dataset.avance === ruta.paso ? 'aqui' : tiempos.estado(ruta.id, +i.dataset.avance).hecho ? 'ya' : ''; });
+  // Un solo botón destacado: si el paso tiene temporizador por usar, manda el temporizador.
+  const sig = $('#mandos [data-a=siguiente]');
+  if (sig) { const e = tiempos.estado(ruta.id, ruta.paso); sig.classList.toggle('lleno', !tiempos.paso(ruta.id, ruta.paso).minutos || e.hecho || !!e.fin); }
   const marcha = tiempos.enMarcha();
   dibujarMarcha(marcha);
   dibujarBarra(marcha);
@@ -234,9 +243,9 @@ function dibujarBarra(marcha) {
   });
   estructura(barra, fuera.map((t, i) => `<div class="fila"><a href="#/${esc(t.id)}/${t.n}">${t.id === ruta.id ? `Paso ${t.n}` : esc(recetas.get(t.id).titulo)}: ${esc(recetas.get(t.id).pasos[t.n - 1].titulo)}</a><output data-i="${i}"></output></div>`).join('') +
     alarmas.map((a, i) => {
-      const r = recetas.get(a.id), p = r.pasos[a.n - 1], s = tiempos.siguiente(a.id, a.n), otra = a.id !== ruta.id;
+      const r = recetas.get(a.id), p = r.pasos[a.n - 1], s = tiempos.siguiente(a.id, a.n), otra = a.id !== ruta.id, ir = otra || ruta.vista !== 'paso';
       const que = a.texto ? `${otra ? r.titulo + '. ' : ''}${a.texto}` : `${a.reloj ? 'Ya está' : '¡Tiempo!'} ${otra ? r.titulo + '. ' : ''}${s ? `Ahora: ${r.pasos[s - 1].titulo}` : 'Has terminado'}`;
-      return `<div class="fila alarma" role="alert"><p>${esc(que)}</p><div class="botones">${p.mas && !a.texto ? `<button class="boton" data-a="alarma-mas" data-i="${i}">+${p.mas} min</button>` : ''}${otra ? `<a class="boton" href="#/${esc(a.id)}/${s || a.n}" data-a="vale" data-i="${i}">Ir</a>` : ''}<button class="boton" data-a="vale" data-i="${i}">Vale</button></div></div>`;
+      return `<div class="fila alarma" role="alert"><p>${esc(que)}</p><div class="botones">${p.mas && !a.texto ? `<button class="boton" data-a="alarma-mas" data-i="${i}">+${p.mas} min</button>` : ''}${ir ? `<a class="boton" href="#/${esc(a.id)}/${s || a.n}" data-a="vale" data-i="${i}">Ir</a>` : ''}<button class="boton" data-a="vale" data-i="${i}">Vale</button></div></div>`;
     }).join(''));
   contar(barra, fuera);
 }
@@ -251,7 +260,17 @@ function leerRuta() {
   const n = Math.floor(+paso);
   return n >= 1 && n <= r.pasos.length ? { vista: 'paso', id, paso: n } : { vista: 'receta', id };
 }
-function pintar({ foco = true } = {}) {
+// Pasa de una pantalla a otra con una animación corta, si el navegador sabe.
+function pintar(opciones = {}) {
+  const nueva = leerRuta(), otra = nueva.vista !== ruta.vista || nueva.id !== ruta.id || nueva.paso !== ruta.paso;
+  if (!document.startViewTransition || quieto() || !ruta.vista || !otra || document.hidden) return cambiar(opciones);
+  document.documentElement.dataset.sentido = nueva.vista === 'paso' && ruta.vista === 'paso' ? (nueva.paso > ruta.paso ? 'adelante' : 'atras') : 'otro';
+  const platoDe = id => document.querySelector(`.receta[href="#/${CSS.escape(id || '')}"] img`);
+  if (nueva.vista === 'receta') platoDe(nueva.id)?.classList.add('viaja');
+  const vieja = ruta.id, t = document.startViewTransition(() => { cambiar(opciones); if (ruta.vista === 'portada') platoDe(vieja)?.classList.add('viaja'); });
+  t.ready.catch(() => {}); t.finished.catch(() => {});
+}
+function cambiar({ foco = true } = {}) {
   const antes = ruta;
   ruta = leerRuta();
   const r = recetas.get(ruta.id), v = $('#vista');
@@ -260,35 +279,38 @@ function pintar({ foco = true } = {}) {
   pantalla.pedida = false;
   v.innerHTML = { portada: verPortada, ajustes: verAjustes, receta: () => verReceta(r), paso: () => verPaso(r, ruta.paso), fin: () => verFinal(r) }[ruta.vista]();
   const m = $('#mandos');
-  m.hidden = ruta.vista !== 'paso' && ruta.vista !== 'fin';
-  m.innerHTML = ruta.vista === 'paso' ? `<button class="boton" data-a="anterior" ${ruta.paso === 1 ? 'disabled hidden' : ''}>Anterior</button><button class="boton lleno" data-a="siguiente">${ruta.paso === r.pasos.length ? 'Terminar' : 'Siguiente'}</button>`
-    : ruta.vista === 'fin' ? '<button class="boton" data-a="anterior">Anterior</button><a class="boton lleno" href="#/">Ver recetas</a>' : '';
+  m.hidden = !['receta', 'paso', 'fin'].includes(ruta.vista);
+  const atras = si => `<button class="boton redondo" data-a="anterior" aria-label="Paso anterior" ${si ? '' : 'disabled hidden'}>${ICONO.atras}</button>`;
+  m.innerHTML = ruta.vista === 'paso' ? `${atras(ruta.paso > 1)}<button class="boton" data-a="siguiente">${ruta.paso === r.pasos.length ? 'Terminar' : 'Siguiente'}</button>`
+    : ruta.vista === 'fin' ? '<a class="boton lleno" href="#/">Volver a recetas</a>'
+    : ruta.vista === 'receta' ? tiempos.empezada(r.id) ? `<button class="boton" data-a="de-cero">De cero</button><a class="boton lleno" href="#/${esc(r.id)}/${porDonde(r.id)}">Seguir en el paso ${porDonde(r.id)}</a>` : `<a class="boton lleno" href="#/${esc(r.id)}/1">Empezar a cocinar</a>` : '';
   if (ruta.vista === 'paso' && (antes.vista !== 'paso' || antes.id !== ruta.id)) pantalla.poner(true);
   else if (ruta.vista === 'portada' && pantalla.fija && !tiempos.corriendo()) pantalla.poner(false);
   pantalla.pintar();
   dibujar();
   scrollTo(0, 0);
-  if (ruta.vista === 'receta') {
-    // Si vienes del modo cocina o hay un temporizador en marcha, vuelve a ese paso.
-    const n = antes.vista === 'paso' && antes.id === ruta.id ? antes.paso : tiempos.enMarcha().find(t => t.id === ruta.id && !t.reloj)?.n;
-    if (n) return bajar(n, 'auto');
-  }
+  // La barra de estado del móvil toma el color de la receta.
+  const color = getComputedStyle($('.arriba,.color')).backgroundColor;
+  document.querySelectorAll('meta[name=theme-color]').forEach(e => { e.content = color; });
   if (ruta.vista === 'ajustes') navigator.serviceWorker?.controller?.postMessage('version');
   if (foco) v.querySelector('h1')?.focus({ preventScroll: true });
 }
 const irA = h => { history.replaceState(null, '', h); pintar(); };
-const bajar = (n, como) => document.getElementById('paso-' + n)?.scrollIntoView({ block: 'start', behavior: como || (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth') });
 
 /* ---------- Avisos ---------- */
 tiempos.alFin = ({ id, n, reloj: larga }) => {
   const otroCorre = tiempos.corriendo(id);
   if (!larga) sonido.alarma();
   alarmas = alarmas.filter(a => a.id !== id || !a.texto).concat({ id, n, reloj: larga });
-  // Baja solo al paso siguiente, pero no lo empieza. Si hay otro temporizador en marcha, no te mueve.
+  // Pasa solo al paso siguiente, pero no lo empieza. Si hay otro temporizador en marcha, no te mueve.
   const s = tiempos.siguiente(id, n);
-  if (ruta.id === id && !larga && !otroCorre && s) {
-    if (ruta.vista === 'paso' && ruta.paso === n) irA(`#/${id}/${s}`);
-    else if (ruta.vista === 'receta') bajar(s);
+  if (ruta.vista === 'paso' && ruta.id === id && ruta.paso === n && !larga && !otroCorre && s) irA(`#/${id}/${s}`);
+  // En la receta, pone al día los pasos hechos y el botón, sin moverte de sitio.
+  if (ruta.vista === 'receta' && ruta.id === id) {
+    const y = scrollY, abiertos = [...document.querySelectorAll('details')].map(d => d.open);
+    cambiar({ foco: false });
+    document.querySelectorAll('details').forEach((d, i) => { d.open = abiertos[i]; });
+    scrollTo(0, y);
   }
   dibujar();
 };
@@ -308,27 +330,28 @@ const accion = {
   },
   mas(b, id, n) { sonido.preparar(); alarmas = alarmas.filter(a => a.id !== id || a.n !== n); tiempos.sumar(id, n); },
   cero(b, id, n) { tiempos.aCero(id, n); },
-  hecho(b) { const n = +b.closest('[data-paso]').dataset.paso; tiempos.marcar(ruta.id, n, !tiempos.estado(ruta.id, n).hecho); },
   tanda() {
     const p = recetas.get(ruta.id).pasos.find(x => x.repetir);
     tiempos.otraTanda(ruta.id, p.repetir);
     alarmas = alarmas.filter(a => a.id !== ruta.id);
-    if (ruta.vista === 'paso') irA(`#/${ruta.id}/${p.repetir.desde}`); else { pintar({ foco: false }); bajar(p.repetir.desde, 'auto'); }
+    irA(`#/${ruta.id}/${p.repetir.desde}`);
   },
   'de-cero'() {
     if (tiempos.corriendo(ruta.id) && !confirm('Hay un temporizador en marcha. ¿Empezar de cero?')) return;
-    tiempos.recetaACero(ruta.id); alarmas = alarmas.filter(a => a.id !== ruta.id); ruta = {}; pintar();
+    guardado.poner('tengo:' + ruta.id, []); tiempos.recetaACero(ruta.id); alarmas = alarmas.filter(a => a.id !== ruta.id); cambiar();
   },
   siguiente() {
     const { id, paso } = ruta, r = recetas.get(id), p = r.pasos[paso - 1];
     if (!p.minutos) tiempos.marcar(id, paso, true);
-    irA(paso === r.pasos.length ? `#/${id}/fin` : `#/${id}/${paso + 1}`);
+    if (paso < r.pasos.length) return irA(`#/${id}/${paso + 1}`);
+    tiempos.terminar(id); guardado.poner('tengo:' + id, []);
+    irA(`#/${id}/fin`);
   },
-  anterior() { irA(`#/${ruta.id}/${ruta.vista === 'fin' ? recetas.get(ruta.id).pasos.length : Math.max(1, ruta.paso - 1)}`); },
+  anterior() { irA(`#/${ruta.id}/${Math.max(1, ruta.paso - 1)}`); },
   pantalla() { pantalla.pedida = true; pantalla.poner(!(pantalla.fija && pantalla.cierre)); },
   filtro(b) { filtro = b.dataset.v; const y = scrollY; pintar({ foco: false }); scrollTo(0, y); $(`[data-v=${filtro}]`)?.focus(); },
   vale(b) { alarmas.splice(+b.dataset.i, 1); },
-  'alarma-mas'(b) { const [a] = alarmas.splice(+b.dataset.i, 1); sonido.preparar(); tiempos.sumar(a.id, a.n); if (ruta.id === a.id) { if (ruta.vista === 'paso') irA(`#/${a.id}/${a.n}`); else bajar(a.n); } },
+  'alarma-mas'(b) { const [a] = alarmas.splice(+b.dataset.i, 1); sonido.preparar(); tiempos.sumar(a.id, a.n); if (ruta.id === a.id && ruta.vista === 'paso') irA(`#/${a.id}/${a.n}`); },
   opcion(b) { const si = b.getAttribute('aria-pressed') !== 'true'; b.parentElement.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b && si)); },
   copiar() { return copiar(textoReceta(recetas.get(ruta.id)), $('#nota-aviso')); },
   'borrar-nota'(b) {
@@ -361,7 +384,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft' && ruta.paso > 1) accion.anterior();
 });
 document.addEventListener('input', e => { if (e.target.id === 'nota') guardado.poner('borrador:' + ruta.id, e.target.value); });
-document.addEventListener('change', e => { if (e.target.id === 'archivo' && e.target.files[0]) { importar(e.target.files[0]); e.target.value = ''; } });
+document.addEventListener('change', e => {
+  if (e.target.dataset.tengo) guardado.poner('tengo:' + ruta.id, [...document.querySelectorAll('[data-tengo]:checked')].map(c => +c.dataset.tengo));
+  if (e.target.id === 'archivo' && e.target.files[0]) { importar(e.target.files[0]); e.target.value = ''; } });
 document.addEventListener('submit', e => {
   e.preventDefault();
   const id = e.target.dataset.nota, campo = $('#nota'), opcion = e.target.querySelector('[data-a=opcion][aria-pressed=true]');

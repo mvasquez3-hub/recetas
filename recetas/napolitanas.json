@@ -1,7 +1,6 @@
 {
   "id": "napolitanas",
   "titulo": "Napolitanas de chocolate",
-  "resumen": "De hojaldre, doradas por los dos lados y con el chocolate repartido.",
   "donde": "crispi",
   "estado": "por-probar",
   "version": 2,
@@ -9,56 +8,51 @@
   "dibujo": "napolitanas.svg",
   "raciones": "6 napolitanas",
   "tiempo": "1 h 45 min",
-  "datos": ["2 tandas de 3", "Roast, 30 min por tanda", "5 vueltas"],
   "ingredientes": [
     {
       "lista": [
         ["Hojaldre refrigerado rectangular", "1 lámina"],
         ["Chocolate con leche para fundir", "6 cuadraditos"],
         ["Huevo batido", "1"],
-        ["Mantequilla o aceite para la rejilla", "un poco"]
+        ["Mantequilla o aceite", "un poco"]
       ]
     }
   ],
-  "comprar": [
-    "El chocolate, con leche, para que no amargue. En Mercadona: **Chocolate con leche fundir Hacendado**, 200 g, unos 2,25 €.",
-    "Si no hay: Nestlé Extrafino con leche."
-  ],
+  "comprar": ["Chocolate **con leche**: el negro amarga. Sirve el de fundir de Hacendado o Nestlé Extrafino."],
   "fases": [
     {
       "titulo": "Córtalas y móntalas",
       "pasos": [
         {
           "titulo": "Corta la lámina en 6",
-          "texto": "Desenróllala fría, con el lado largo de izquierda a derecha. 2 cortes de arriba abajo y 1 por el medio.",
+          "texto": "Bien fría. 2 cortes hacia abajo y 1 por el medio.",
           "cantidades": ["1 lámina de hojaldre"],
           "dibujo": "napolitanas-cortar.svg"
         },
         {
           "titulo": "Parte el chocolate",
-          "texto": "1 cuadradito por napolitana, partido en 2 tiras finas.",
+          "texto": "Cada cuadradito, en 2 tiras finas.",
           "cantidades": ["6 cuadraditos de chocolate"],
           "dibujo": "napolitanas-chocolate.svg"
         },
         {
           "titulo": "Primera tira y una vuelta",
-          "texto": "Ponla cerca del borde izquierdo y dobla la masa por encima hasta taparla.",
+          "texto": "Cerca del borde. Dobla la masa por encima.",
           "dibujo": "napolitanas-primera.svg"
         },
         {
           "titulo": "Segunda tira y enrolla",
-          "texto": "Ponla justo al lado de lo enrollado y sigue hacia la derecha, bien apretado.",
+          "texto": "Justo al lado. Enrolla bien apretado.",
           "dibujo": "napolitanas-segunda.svg"
         },
         {
-          "titulo": "Cierre abajo y aplasta",
-          "texto": "Pega el borde con un poco de huevo y aplasta con la palma hasta 2 o 3 cm de alto. Aprieta las puntas.",
-          "cantidades": ["Un poco de huevo batido"],
+          "titulo": "Ciérralas y aplasta",
+          "texto": "Pega el borde con huevo y ponlo abajo. Deja 2 o 3 cm de alto y aprieta las puntas.",
           "dibujo": "napolitanas-aplastar.svg"
         },
         {
-          "titulo": "Enfría en la nevera",
-          "texto": "Así la masa queda firme y no se mete entre los huecos de la rejilla.",
+          "titulo": "A la nevera",
+          "texto": "Así no se pegan a la rejilla.",
           "minutos": 10,
           "dibujo": "napolitanas-nevera.svg"
         }
@@ -69,52 +63,47 @@
       "pasos": [
         {
           "titulo": "Prepara la Crispi",
-          "texto": "Recipiente grande, con la rejilla y el adaptador. Engrasa bien la rejilla.",
-          "cantidades": ["Un poco de mantequilla o aceite"],
+          "texto": "Recipiente grande, adaptador y rejilla bien engrasada.",
           "dibujo": "crispi-engrasar.svg"
         },
         {
           "titulo": "Pinta y mete 3",
-          "texto": "Pinta con huevo la parte de arriba: es el lado A. Mételas separadas, con el cierre abajo. Deja las otras 3 en la nevera.",
-          "cantidades": ["Huevo batido"],
+          "texto": "Pinta con huevo el lado A. Separadas y con el cierre abajo.",
           "modo": "ROAST",
           "minutos": 6,
           "dibujo": "napolitanas-meter.svg"
         },
         {
           "titulo": "Gira y pinta con huevo",
-          "texto": "Dales la vuelta y pinta el lado B.",
-          "cantidades": ["Huevo batido"],
+          "texto": "Ahora, el lado B.",
           "modo": "ROAST",
           "minutos": 6,
           "dibujo": "napolitanas-girar-1.svg"
         },
         {
           "titulo": "Gira y pinta con huevo",
-          "texto": "Vuelve el lado A arriba. Píntalo de nuevo.",
-          "cantidades": ["Huevo batido"],
+          "texto": "Otra vez el lado A.",
           "modo": "ROAST",
           "minutos": 5,
           "dibujo": "napolitanas-girar-2.svg"
         },
         {
           "titulo": "Gira y pinta con huevo",
-          "texto": "Vuelve el lado B arriba. Es la última capa de huevo.",
-          "cantidades": ["Huevo batido"],
+          "texto": "Otra vez el lado B. Es el último huevo.",
           "modo": "ROAST",
           "minutos": 5,
           "dibujo": "napolitanas-girar-3.svg"
         },
         {
           "titulo": "Gira, ya sin huevo",
-          "texto": "Lado A arriba. Mira si va cogiendo color.",
+          "texto": "Lado A arriba. Mira el color.",
           "modo": "ROAST",
           "minutos": 4,
           "dibujo": "napolitanas-girar-4.svg"
         },
         {
           "titulo": "Gira, ya sin huevo",
-          "texto": "Lado B arriba. Tienen que quedar doradas por los dos lados.",
+          "texto": "Lado B arriba. Tienen que quedar doradas.",
           "modo": "ROAST",
           "minutos": 4,
           "dibujo": "napolitanas-girar-5.svg"
@@ -126,14 +115,13 @@
       "pasos": [
         {
           "titulo": "Sácalas y espera",
-          "texto": "El chocolate quema mucho. Al templarse queda más espeso y no se sale.",
+          "texto": "El chocolate quema mucho.",
           "minutos": 15,
           "dibujo": "napolitanas-esperar.svg"
         },
         {
           "titulo": "Segunda tanda",
-          "texto": "Mientras se templan las primeras, engrasa otra vez la rejilla y hornea las otras 3.",
-          "cantidades": ["3 napolitanas de la nevera"],
+          "texto": "Engrasa la rejilla y hornea las otras 3.",
           "repetir": { "desde": 8, "hasta": 13, "veces": 2 },
           "dibujo": "napolitanas-tanda.svg"
         }
@@ -141,12 +129,19 @@
     }
   ],
   "problemas": [
-    ["Se pegan a la rejilla", "No las fuerces. Dales un par de minutos más y despégalas poco a poco con espátula de silicona o madera."],
-    ["¿Papel de horno?", "No lo uses: el aire puede levantarlo hasta la resistencia."],
-    ["El color", "Los tiempos son un cálculo. Mira cómo van en las dos últimas vueltas."]
+    ["Se pegan", "2 minutos más y despégalas con espátula de silicona o madera."],
+    ["¿Papel de horno?", "No: el aire puede levantarlo hasta la resistencia."]
   ],
   "cambios": [
-    { "version": 2, "estado": "por-probar", "texto": "15 minutos por cada lado, en 6 tiempos. Chocolate con leche, menos cantidad y repartido en 2 tiras." },
-    { "version": 1, "estado": "probada", "texto": "Muy ricas, pero solo doradas por arriba: 3 vueltas en 29 minutos de Roast, 20 por arriba y 9 por abajo. Demasiado chocolate en el centro y amargas, porque era negro (55 % de cacao)." }
+    {
+      "version": 2,
+      "estado": "por-probar",
+      "texto": "15 minutos por cada lado y menos chocolate, con leche y repartido."
+    },
+    {
+      "version": 1,
+      "estado": "probada",
+      "texto": "Muy ricas, pero doradas solo por arriba. 3 vueltas en 29 minutos: 20 por arriba y 9 por abajo. Amargas: el chocolate era negro (55 %) y había demasiado en el centro."
+    }
   ]
 }

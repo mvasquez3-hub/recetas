@@ -10,7 +10,7 @@ for (const id of ids) {
   let r;
   try { r = leerDatos(lee(`recetas/${id}.json`)); } catch (e) { falla(id, e.message); continue; }
   if (r.id !== id) falla(id, 'el "id" no coincide con el nombre del archivo');
-  for (const c of ['titulo', 'resumen', 'donde', 'estado', 'version', 'color', 'raciones', 'tiempo', 'ingredientes', 'fases']) if (!r[c]) falla(id, `falta "${c}"`);
+  for (const c of ['titulo', 'donde', 'estado', 'version', 'color', 'raciones', 'tiempo', 'ingredientes', 'fases']) if (!r[c]) falla(id, `falta "${c}"`);
   if (!['crispi', 'horno', 'sarten', 'olla', 'frio'].includes(r.donde)) falla(id, `"donde" no vale: ${r.donde}`);
   if (!['probada', 'por-probar'].includes(r.estado)) falla(id, `"estado" no vale: ${r.estado}`);
   for (const d of dibujosDe(r)) if (!existsSync(new URL(d, raiz))) falla(id, `falta ${d}`);
@@ -18,7 +18,7 @@ for (const id of ids) {
   pasos.forEach((p, i) => {
     const n = `paso ${i + 1}`;
     if (!p.titulo || !p.texto) falla(id, `${n}: falta el título o el texto`);
-    if (p.texto?.length > 170) falla(id, `${n}: texto demasiado largo (${p.texto.length})`);
+    if (p.texto?.length > 90) falla(id, `${n}: texto demasiado largo (${p.texto.length})`);
     if ('minutos' in p && !(p.minutos > 0)) falla(id, `${n}: "minutos" no vale`);
     for (const m of p.mira || []) if (!(m.min < p.minutos)) falla(id, `${n}: "mira" fuera de tiempo`);
     if (p.repetir && !(p.repetir.desde <= p.repetir.hasta && p.repetir.hasta <= pasos.length)) falla(id, `${n}: "repetir" no vale`);

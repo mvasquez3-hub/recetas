@@ -1,7 +1,6 @@
 {
   "id": "crumble",
   "titulo": "Crumble de manzana",
-  "resumen": "La «tarta de manzana» fácil: fruta blanda y migas crujientes.",
   "donde": "crispi",
   "estado": "por-probar",
   "version": 1,
@@ -9,7 +8,6 @@
   "dibujo": "crumble.svg",
   "raciones": "4 raciones",
   "tiempo": "1 h",
-  "datos": ["Recipiente pequeño", "Sin rejilla ni adaptador", "Todo en Roast"],
   "ingredientes": [
     {
       "titulo": "Manzana",
@@ -45,19 +43,18 @@
       "pasos": [
         {
           "titulo": "Unta el recipiente pequeño",
-          "texto": "Con mantequilla. Va **sin** rejilla ni adaptador.",
-          "cantidades": ["Un poco de mantequilla"],
+          "texto": "Con mantequilla. **Sin** rejilla ni adaptador.",
           "dibujo": "crumble-untar.svg"
         },
         {
           "titulo": "Pela y corta las manzanas",
-          "texto": "En dados pequeños, para que se ablanden.",
+          "texto": "En dados pequeños.",
           "cantidades": ["3 o 4 manzanas Golden"],
           "dibujo": "crumble-cortar.svg"
         },
         {
           "titulo": "Mézclalas en el recipiente",
-          "texto": "Remueve hasta que todos los dados estén mojados.",
+          "texto": "Remueve hasta que se mojen todas.",
           "cantidades": ["2 cucharadas de azúcar", "1 cucharada de zumo de limón", "2 cucharadas de agua", "Media cucharita de canela"],
           "dibujo": "crumble-mezclar.svg"
         }
@@ -68,14 +65,14 @@
       "pasos": [
         {
           "titulo": "Primer horneado",
-          "texto": "Solo la manzana, sin las migas.",
+          "texto": "Solo la manzana.",
           "modo": "ROAST",
           "minutos": 6,
           "dibujo": "crumble-hornear.svg"
         },
         {
           "titulo": "Remueve y sigue",
-          "texto": "Si al acabar siguen duras, dales 3 minutos más.",
+          "texto": "¿Siguen duras al acabar? 3 minutos más.",
           "modo": "ROAST",
           "minutos": 6,
           "mas": 3,
@@ -83,13 +80,19 @@
         },
         {
           "titulo": "Mientras: haz las migas",
-          "texto": "Frota todo con los dedos hasta tener migas gordas, sin amasar. Al final, las nueces.",
-          "cantidades": ["8 cucharadas rasas de harina", "4 cucharadas rasas de azúcar", "4 cucharadas de mantequilla fría", "Media cucharita de canela", "Un puñado de nueces, si quieres"],
+          "texto": "Frota con los dedos, sin amasar. Al final, las nueces.",
+          "cantidades": [
+            "8 cucharadas rasas de harina",
+            "4 cucharadas rasas de azúcar",
+            "4 cucharadas de mantequilla fría",
+            "Media cucharita de canela",
+            "Un puñado de nueces"
+          ],
           "dibujo": "crumble-migas.svg"
         },
         {
           "titulo": "Para y espera",
-          "texto": "Cuando la manzana esté blanda, déjala reposar.",
+          "texto": "Deja reposar la manzana.",
           "minutos": 5,
           "dibujo": "crumble-reposar.svg"
         }
@@ -100,16 +103,18 @@
       "pasos": [
         {
           "titulo": "Reparte las migas",
-          "texto": "Aprieta un poco, para que el aire no las levante. Deja 2 o 3 cm libres hasta el borde.",
+          "texto": "Aprieta un poco. Deja 2 o 3 cm hasta el borde.",
           "dibujo": "crumble-repartir.svg"
         },
         {
           "titulo": "Segundo horneado",
-          "texto": "Listo cuando está dorado y burbujea por los lados.",
+          "texto": "Lista cuando está dorada y burbujea.",
           "modo": "ROAST",
           "minutos": 12,
           "mas": 3,
-          "mira": [{ "min": 8, "texto": "Empieza a mirar el color." }],
+          "mira": [
+            { "min": 8, "texto": "Empieza a mirar el color." }
+          ],
           "dibujo": "crumble-dorar.svg"
         }
       ]
@@ -117,27 +122,22 @@
     {
       "titulo": "Espera",
       "pasos": [
-        {
-          "titulo": "Espera, que quema",
-          "texto": "Quema mucho. Después, a la mesa.",
-          "minutos": 10,
-          "dibujo": "crumble-esperar.svg"
-        },
+        { "titulo": "Espera, que quema", "texto": "Luego, a la mesa.", "minutos": 10, "dibujo": "crumble-esperar.svg" },
         {
           "titulo": "Si quieres, con nata",
-          "texto": "Monta la nata muy fría con el azúcar.",
-          "cantidades": ["1 brik pequeño de nata (200 ml)", "2 cucharadas de azúcar"],
+          "texto": "Móntala muy fría con el azúcar.",
+          "cantidades": ["1 brik pequeño de nata", "2 cucharadas de azúcar"],
           "dibujo": "crumble-nata.svg"
         }
       ]
     }
   ],
   "problemas": [
-    ["La manzana sigue dura", "3 minutos más de Roast antes de echar las migas. La próxima vez, dados más pequeños."],
-    ["Las migas vuelan", "Apriétalas un poco más y deja 2 o 3 cm libres hasta el borde."],
+    ["La manzana sigue dura", "3 minutos más antes de las migas."],
+    ["Las migas vuelan", "Apriétalas más y deja 2 o 3 cm hasta el borde."],
     ["El recipiente", "El cristal de la Crispi no puede ir al horno."]
   ],
   "cambios": [
-    { "version": 1, "estado": "por-probar", "texto": "Los tiempos son una estimación. Falta probarla." }
+    { "version": 1, "estado": "por-probar", "texto": "Tiempos estimados. Falta probarla." }
   ]
 }
